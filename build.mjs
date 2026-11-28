@@ -8,6 +8,7 @@ import assert from 'node:assert/strict';
 const CATEGORIES = [
   ['world', '🌍', 'World & conflicts', 'العالم والنزاعات', 'war OR ceasefire OR military', 'حرب OR نزاع OR هدنة'],
   ['ai', '🤖', 'AI', 'الذكاء الاصطناعي', 'artificial intelligence', 'الذكاء الاصطناعي'],
+  ['tips', '💡', 'Tech tips & AI tools', 'نصائح تقنية', '"how to" OR tips OR vs ChatGPT OR Gemini OR Claude OR iPhone when:7d', 'حيل OR ميزات OR نصائح آيفون OR واتساب OR ChatGPT OR جيميني when:7d'],
   ['fashion', '👗', 'Fashion & beauty', 'الموضة والجمال', 'fashion', 'موضة OR أزياء'],
   ['business', '💰', 'Business & money', 'الاقتصاد والمال', 'economy OR markets', 'اقتصاد'],
   ['health', '🩺', 'Health', 'الصحة', 'health', 'صحة'],
@@ -24,7 +25,8 @@ const PER_CATEGORY = 6;
 const CANDIDATES = 9; // look a little further down Google's list so more of the 6 have pictures
 const GOOGLE = { en: 'hl=en-GB&gl=GB&ceid=GB:en', ar: 'hl=ar&gl=SA&ceid=SA:ar' }; // UK English is more international than US; Arabic is the Saudi edition
 const BING = { en: 'setmkt=en-GB&setlang=en-GB&cc=GB', ar: 'setmkt=ar-SA&setlang=ar&cc=SA' };
-const googleUrl = (q, lang) => `https://news.google.com/rss/search?q=${encodeURIComponent(`${q} when:1d`)}&${GOOGLE[lang]}`;
+// News looks back one day; a topic can set its own window (tips stay useful for a week).
+const googleUrl = (q, lang) => `https://news.google.com/rss/search?q=${encodeURIComponent(q.includes('when:') ? q : `${q} when:1d`)}&${GOOGLE[lang]}`;
 const bingUrl = (q, lang) => `https://www.bing.com/news/search?q=${encodeURIComponent(q)}&format=rss&${BING[lang]}`;
 
 const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
