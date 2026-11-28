@@ -7,19 +7,28 @@ import assert from 'node:assert/strict';
 // To add a topic: one line here. id, icon, English name, Arabic name, English search, Arabic search (Google search syntax).
 const CATEGORIES = [
   ['world', '🌍', 'World & conflicts', 'العالم والنزاعات', 'war OR ceasefire OR military', 'حرب OR نزاع OR هدنة'],
+  ['local', '📍', 'Saudi Arabia', 'السعودية', 'Saudi Arabia', 'السعودية'], // her country
   ['ai', '🤖', 'AI', 'الذكاء الاصطناعي', 'artificial intelligence', 'الذكاء الاصطناعي'],
   ['tips', '💡', 'Tech tips & AI tools', 'نصائح تقنية', '"how to" OR tips OR vs ChatGPT OR Gemini OR Claude OR iPhone when:7d', 'حيل OR ميزات OR نصائح آيفون OR واتساب OR ChatGPT OR جيميني when:7d'],
-  ['fashion', '👗', 'Fashion & beauty', 'الموضة والجمال', 'fashion', 'موضة OR أزياء'],
   ['business', '💰', 'Business & money', 'الاقتصاد والمال', 'economy OR markets', 'اقتصاد'],
+  ['gold', '🪙', 'Gold & prices', 'الذهب والأسعار', '"gold price" OR "oil price" OR "petrol price"', '"أسعار الذهب" OR "أسعار النفط" OR "أسعار البنزين"'],
   ['health', '🩺', 'Health', 'الصحة', 'health', 'صحة'],
   ['family', '👨‍👩‍👧', 'Parenting & family', 'الأسرة والأطفال', 'parenting OR children', 'الأطفال OR الأسرة'],
-  ['science', '🔭', 'Science & space', 'العلوم والفضاء', 'science OR space', 'علوم OR فضاء'],
-  ['local', '📍', 'Saudi Arabia', 'السعودية', 'Saudi Arabia', 'السعودية'], // her country
-  ['tech', '📱', 'Tech & gadgets', 'التقنية', 'technology OR smartphone', 'تقنية OR هواتف'],
-  ['sports', '⚽', 'Sports', 'الرياضة', 'football OR sport', 'كرة القدم'],
-  ['celebs', '🎬', 'Movies & celebrities', 'الفن والمشاهير', 'celebrity OR film', 'فن OR مشاهير'],
+  ['education', '🎓', 'Education & schools', 'التعليم والمدارس', 'schools OR education OR students', 'التعليم OR المدارس OR الطلاب'],
+  ['faith', '🕌', 'Hajj & Umrah', 'الحج والعمرة', '"Grand Mosque" OR Umrah OR Hajj OR "Prophet\'s Mosque"', 'الحرمين OR العمرة OR الحج OR رمضان'],
+  ['fashion', '👗', 'Fashion & beauty', 'الموضة والجمال', 'fashion', 'موضة OR أزياء'],
+  ['home', '🛋️', 'Home & decor', 'المنزل والديكور', '"home decor" OR "interior design"', 'ديكور OR "تصميم داخلي"'],
+  ['deals', '🛍️', 'Shopping & deals', 'التسوق والعروض', 'Saudi OR UAE deals OR shopping', 'عروض OR تخفيضات OR خصومات'],
   ['food', '🍲', 'Food & recipes', 'الطبخ والوصفات', 'recipes', 'طريقة عمل OR وصفة'],
   ['travel', '✈️', 'Travel', 'السفر والسياحة', 'travel', 'سياحة OR سفر'],
+  ['events', '🎉', 'Events & outings in Saudi', 'الفعاليات والترفيه', '"Riyadh Season" OR concert OR festival Saudi', '"موسم الرياض" OR فعاليات OR حفل'],
+  ['series', '📺', 'TV series & streaming', 'المسلسلات والمنصات', '"TV series" OR Netflix OR "new show"', 'مسلسل OR مسلسلات OR نتفليكس'],
+  ['celebs', '🎬', 'Movies & celebrities', 'الفن والمشاهير', 'celebrity OR film', 'فن OR مشاهير'],
+  ['sports', '⚽', 'Sports', 'الرياضة', 'football OR sport', 'كرة القدم'],
+  ['gaming', '🎮', 'Video games', 'ألعاب الفيديو', '"video games" OR PlayStation OR Nintendo OR Xbox', '"ألعاب الفيديو" OR بلايستيشن OR نينتندو OR "الألعاب الإلكترونية"'],
+  ['science', '🔭', 'Science & space', 'العلوم والفضاء', 'science OR space', 'علوم OR فضاء'],
+  ['tech', '📱', 'Tech & gadgets', 'التقنية', 'technology OR smartphone', 'تقنية OR هواتف'],
+  ['cars', '🚗', 'Cars', 'السيارات', '"new car" OR "electric car" OR "car review"', '"سيارات جديدة" OR "السيارات الكهربائية" OR "سيارة جديدة"'],
 ];
 const PER_CATEGORY = 6;
 const CANDIDATES = 9; // look a little further down Google's list so more of the 6 have pictures
